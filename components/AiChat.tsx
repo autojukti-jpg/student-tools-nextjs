@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 import Link from "next/link";
 import { books, courses, jobs, scholarships } from "@/lib/site-data";
 
@@ -158,7 +159,7 @@ export default function AiChat() {
         <div className="glass fixed bottom-24 right-4 z-50 flex h-[480px] w-[min(92vw,360px)] flex-col overflow-hidden rounded-[20px] sm:right-6">
           <div className="flex items-center gap-3 border-b border-navy/10 bg-white/70 px-4 py-3">
             <Image
-              src="/ai-bot-logo.jpg"
+              src={asset("/ai-bot-logo.jpg")}
               alt="AI সহকারী"
               width={40}
               height={40}
@@ -248,7 +249,7 @@ export default function AiChat() {
         className="fixed bottom-5 right-4 z-50 h-14 w-14 overflow-hidden rounded-full shadow-lg ring-2 ring-white transition hover:scale-105 sm:right-6"
       >
         <Image
-          src="/ai-bot-logo.jpg"
+          src={asset("/ai-bot-logo.jpg")}
           alt=""
           width={56}
           height={56}
