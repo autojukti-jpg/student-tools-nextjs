@@ -55,9 +55,12 @@ export default function Footer() {
         >
           স্কলারশিপ
         </Link>
-        <span className="block text-[15px] leading-[1.9] text-muted">
+        <Link
+          href="/admission"
+          className="block text-[15px] leading-[1.9] text-muted hover:text-navy"
+        >
           ভর্তি তথ্য
-        </span>
+        </Link>
         <Link
           href="/courses"
           className="block text-[15px] leading-[1.9] text-muted hover:text-navy"
