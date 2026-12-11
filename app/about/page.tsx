@@ -50,6 +50,39 @@ const features = [
   },
 ];
 
+const team = [
+  {
+    name: "Md Shahriar Hossain Emon",
+    role: "সহ-প্রতিষ্ঠাতা ও CEO",
+    photo: "/team/emon.jpg",
+    initial: "E",
+  },
+  {
+    name: "Md Azizul Haq",
+    role: "সহ-প্রতিষ্ঠাতা ও CTO",
+    photo: "/team/azizul-haq.jpg",
+    initial: "A",
+  },
+  {
+    name: "Piyas Roy",
+    role: "সহ-প্রতিষ্ঠাতা ও CMO",
+    photo: "/team/piyas-roy.jpg",
+    initial: "P",
+  },
+  {
+    name: "Md Jahidul Islam",
+    role: "মার্কেটিং",
+    photo: null,
+    initial: "J",
+  },
+  {
+    name: "Md Mridul Ahamed",
+    role: "CFO",
+    photo: "/team/mridul-ahmed.jpg",
+    initial: "M",
+  },
+];
+
 export default function AboutPage() {
   return (
     <div className="pb-10 pt-10">
@@ -90,6 +123,36 @@ export default function AboutPage() {
                 {f.desc}
               </p>
             </Link>
+          ))}
+        </div>
+      </div>
+
+      <div className="glass mt-6 rounded-[20px] p-6 sm:p-8">
+        <h2 className="text-xl font-bold text-navy">আমাদের টিম</h2>
+        <p className="mt-2 text-[16px] leading-[1.7] text-muted">
+          Student Tools-এর পেছনে আছে AutoJukti টিম — শিক্ষার্থীদের জন্য
+          সঠিক তথ্য আর ফ্রি টুল বানানোই আমাদের কাজ।
+        </p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {team.map((m) => (
+            <div
+              key={m.name}
+              className="rounded-2xl border border-navy/10 bg-white/70 p-4 text-center"
+            >
+              {m.photo ? (
+                <img
+                  src={m.photo}
+                  alt={m.name}
+                  className="mx-auto h-44 w-44 rounded-2xl object-cover"
+                />
+              ) : (
+                <div className="mx-auto flex h-44 w-44 items-center justify-center rounded-2xl bg-navy/10 text-[64px] font-bold text-navy">
+                  {m.initial}
+                </div>
+              )}
+              <p className="mt-3 text-[16px] font-bold text-navy">{m.name}</p>
+              <p className="mt-0.5 text-[14.5px] text-muted">{m.role}</p>
+            </div>
           ))}
         </div>
       </div>
