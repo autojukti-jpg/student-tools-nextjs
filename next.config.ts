@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
      Hostinger Business instead and remove `output` + `basePath` here. */
   output: "export",
   basePath: "/student-tools-nextjs",
+  trailingSlash: true, // emit cgpa-calculator/index.html so GitHub Pages serves /cgpa-calculator/ too
   // cacheComponents + partialPrefetching are NOT compatible with static export,
   // so they stay off while the site deploys to GitHub Pages.
   turbopack: {

@@ -132,3 +132,38 @@ which would kill the API routes in §D). Options:
   Hostinger — if he buys Business, the site can run there.
 - Static export (`output: "export"`) is a fallback only if API routes are
   dropped — not recommended, the result checkers need a server.
+
+## Status — 2026-12-11 build
+
+2026-12-11-এর মাইগ্রেশন রানে তৈরি পেজ/কম্পোনেন্ট:
+
+### Done (এই রানে তৈরি)
+- Search (হোমপেজের সার্চ — `app/page.tsx`)
+- Jobs (`/jobs`) — চাকরির বিজ্ঞপ্তি + রিমোট জব
+- Scholarships (`/scholarships`) — দেশি ও বিদেশি স্কলারশিপ
+- Scholarship alerts — প্রোফাইল-ভিত্তিক স্কলারশিপ ম্যাচিং
+- Courses (`/courses`) — ১৪টি ফ্রি কোর্স
+- Books (`/books`) — বইয়ের তালিকা
+- Routine (`/routine`) — রুটিন মেকার
+- Result (`/result`) — ডিপ্লোমা / SSC-HSC / BSc রেজাল্ট চেকার
+- Job exam (`/job-exam`) — ১২ লেভেল × ৩০টি MCQ
+- Mock test — প্রিমিয়াম মক টেস্ট (BCS/Bank মডেল টেস্ট)
+- CV Maker (`/cv-maker`) — ফর্ম → PDF → জব সাজেশন
+- CV Analyzer — AI দিয়ে CV বিশ্লেষণ
+- About (`/about`) — সাইটের পরিচয়, কার জন্য, ফিচার তালিকা
+- Privacy (`/privacy`) — সহজ বাংলায় গোপনীয়তা নীতি (Supabase-তে যা
+  সংরক্ষণ হয়, রোল নম্বর কখনো লগ হয় না, IP SHA-256 হ্যাশ, লগ ৯০ দিন)
+- Contact (`/contact`) — autojukti@gmail.com + feedback ফর্ম
+  (`feedback` টেবিলে insert; ব্যর্থ হলে ইমেইল লিংক ফলব্যাক)
+- Terms (`/terms`) — ব্যবহারের শর্তাবলি
+- AI chat (`components/AiChat.tsx`, সব পেজে `app/layout.tsx`-এ মাউন্ট করা)
+  — ফ্লোটিং বোতাম (AI বট লোগো), ওয়েবহুক + লোকাল ফলব্যাক উত্তর, জোক
+  নিষেধ + অজানা তথ্যে সাপোর্ট-টিম বার্তা।
+
+### PENDING (পরের ধাপে — এই রানে তৈরি হয়নি)
+- Login / Account (Supabase Auth) — ইমেইল/পাসওয়ার্ড + Google লগইন,
+  My Account পেজ। OAuth অ্যাপ এখনো Testing mode-এ — শুধু
+  autojukti@gmail.com লগইন করতে পারে; পাবলিশ করতে হলে নতুন ডোমেইনে
+  Site URL + Redirect URL আপডেট করে OAuth অ্যাপ পাবলিশ করতে হবে।
+- Admin + Admin Dashboard (`/admin`, `/admin/dashboard`) — owner-only
+  গেটিংয়ে সতর্কতা দরকার (শুধু autojukti@gmail.com), তাই পরের ধাপে।
