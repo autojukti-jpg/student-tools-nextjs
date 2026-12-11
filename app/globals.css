@@ -47,3 +47,106 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow: 0 10px 28px rgba(23, 59, 112, 0.09);
 }
+
+/* ---------- Motion: load + hover + scroll reveal (light, CSS-only) ---------- */
+
+/* Hero load-in (staggered) */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-hero {
+  animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-hero-delay-1 {
+  animation: hero-in 0.7s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-hero-delay-2 {
+  animation: hero-in 0.7s 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-hero-delay-3 {
+  animation: hero-in 0.7s 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Dropdown open (search) */
+@keyframes dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-dropdown {
+  animation: dropdown-in 160ms ease-out both;
+}
+
+/* Card hover: lift + deeper shadow, site-wide (all .glass cards) */
+.glass {
+  transition:
+    transform 0.25s ease,
+    translate 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.glass:hover {
+  box-shadow: 0 16px 38px rgba(23, 59, 112, 0.15);
+}
+
+/* Smooth hover/press on pill buttons and buttons */
+a[class*="rounded-full"],
+button {
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+a[class*="rounded-full"]:active,
+button:active {
+  transform: scale(0.97);
+}
+
+/* Scroll reveal — hidden state ONLY applies once JS adds .js-reveal
+   (see components/ScrollReveal.tsx), so no-JS never hides content. */
+html.js-reveal main section,
+html.js-reveal main .glass,
+html.js-reveal main [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease,
+    translate 0.6s ease,
+    box-shadow 0.6s ease;
+}
+html.js-reveal main section.is-visible,
+html.js-reveal main .glass.is-visible,
+html.js-reveal main [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  html.js-reveal main section,
+  html.js-reveal main .glass,
+  html.js-reveal main [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -1,8 +1,48 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import LiveMeta from "@/components/LiveMeta";
+
+/** Counts a stat number up when it scrolls into view (Bangla digits). */
+function StatValue({ target, suffix }: { target: number; suffix: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [display, setDisplay] = useState("০");
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const finalText = target.toLocaleString("bn-BD") + suffix;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setDisplay(finalText);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        const start = performance.now();
+        const dur = 1200;
+        const tick = (now: number) => {
+          const p = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          setDisplay(
+            Math.round(target * eased).toLocaleString("bn-BD") + suffix
+          );
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      },
+      { threshold: 0.4 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [target, suffix]);
+  return (
+    <b ref={ref} className="block font-display text-[28px] text-navy">
+      {display}
+    </b>
+  );
+}
 
 type Tool = {
   icon: string;
@@ -24,58 +64,58 @@ const TOOLS: Tool[] = [
     icon: "📄",
     title: "CV Maker",
     desc: "ফ্রি-তে প্রফেশনাল CV বানাও, PDF ডাউনলোড করো, আর সেই CV দিয়ে মিলে যাওয়া জব খুঁজো।",
-    href: "#",
-    ready: false,
+    href: "/cv-maker",
+    ready: true,
   },
   {
     icon: "🎓",
     title: "Result Checker",
     desc: "Diploma, SSC, HSC আর BSc রেজাল্ট — রোল দিয়ে দেখো, PDF ডাউনলোড করো।",
-    href: "#",
-    ready: false,
+    href: "/result",
+    ready: true,
   },
   {
     icon: "💼",
     title: "Job Circular",
     desc: "চলমান সরকারি-বেসরকারি চাকরির বিজ্ঞপ্তি আর রিমোট জব — ডেডলাইন আর অফিসিয়াল লিংকসহ।",
-    href: "#",
-    ready: false,
+    href: "/jobs",
+    ready: true,
   },
   {
     icon: "🌍",
     title: "Scholarship",
     desc: "দেশি উপবৃত্তি আর বিদেশি স্কলারশিপ — যোগ্যতা আর ডেডলাইন অফিসিয়াল সাইট থেকে যাচাই করা।",
-    href: "#",
-    ready: false,
+    href: "/scholarships",
+    ready: true,
   },
   {
     icon: "📝",
     title: "Job Exam Prep",
     desc: "৩৬০টি MCQ, ১২টি লেভেল, ৩০ মিনিটের টাইমার — BCS ও ব্যাংক মডেল টেস্টসহ।",
-    href: "#",
-    ready: false,
+    href: "/job-exam",
+    ready: true,
   },
   {
     icon: "🗓️",
     title: "Routine Maker",
     desc: "নিজের পড়ার রুটিন বানাও, PDF ডাউনলোড করো — সম্পূর্ণ ফ্রি।",
-    href: "#",
-    ready: false,
+    href: "/routine",
+    ready: true,
   },
   {
     icon: "📚",
     title: "Free Courses",
     desc: "১৪টি যাচাই করা ফ্রি কোর্স আর ২৩টি NCTB বই — পড়ো আর ডাউনলোড করো।",
-    href: "#",
-    ready: false,
+    href: "/courses",
+    ready: true,
   },
 ];
 
 const STATS = [
-  { value: "১২+", label: "চলমান চাকরি" },
-  { value: "৮", label: "বিদেশি স্কলারশিপ" },
-  { value: "৩৬০", label: "MCQ প্রশ্ন" },
-  { value: "১৪", label: "ফ্রি কোর্স" },
+  { target: 12, suffix: "+", label: "চলমান চাকরি" },
+  { target: 8, suffix: "", label: "বিদেশি স্কলারশিপ" },
+  { target: 360, suffix: "", label: "MCQ প্রশ্ন" },
+  { target: 14, suffix: "", label: "ফ্রি কোর্স" },
 ];
 
 const WHY = [
@@ -108,17 +148,17 @@ export default function Home() {
     <>
       {/* Hero */}
       <div className="pb-[30px] pt-14 text-center">
-        <h1 className="font-display text-[clamp(52px,9vw,104px)] font-extrabold leading-[1.02] tracking-[-0.02em]">
+        <h1 className="animate-hero font-display text-[clamp(52px,9vw,104px)] font-extrabold leading-[1.02] tracking-[-0.02em]">
           Student
           <br />
           Tools<span className="text-accent">.</span>
         </h1>
-        <p className="mx-auto mt-[18px] max-w-[640px] text-[clamp(17px,2.4vw,21px)] leading-[1.6] text-muted">
+        <p className="animate-hero-delay-1 mx-auto mt-[18px] max-w-[640px] text-[clamp(17px,2.4vw,21px)] leading-[1.6] text-muted">
           শিক্ষার্থীদের সব প্রয়োজনীয় টুল এক জায়গায় — চাকরি, স্কলারশিপ,
           রেজাল্ট, CGPA, CV আর পরীক্ষার প্রস্তুতি। সম্পূর্ণ ফ্রি।
         </p>
 
-        <div className="mx-auto mt-6 flex max-w-[560px] items-center rounded-full border border-white/90 bg-white/80 py-1.5 pl-[22px] pr-1.5 shadow-[0_12px_32px_rgba(23,59,112,0.12)] backdrop-blur-md">
+        <div className="animate-hero-delay-2 mx-auto mt-6 flex max-w-[560px] items-center rounded-full border border-white/90 bg-white/80 py-1.5 pl-[22px] pr-1.5 shadow-[0_12px_32px_rgba(23,59,112,0.12)] backdrop-blur-md">
           <input
             type="text"
             value={query}
@@ -131,7 +171,7 @@ export default function Home() {
           </span>
         </div>
 
-        <div className="mt-[26px] flex flex-wrap justify-center gap-3.5">
+        <div className="animate-hero-delay-3 mt-[26px] flex flex-wrap justify-center gap-3.5">
           <a
             href="#tools"
             className="inline-block rounded-full bg-navy px-[26px] py-3 text-[15.5px] font-bold text-white"
@@ -146,15 +186,13 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="mb-2 mt-11 flex flex-wrap justify-center gap-4">
+        <div className="animate-hero-delay-3 mb-2 mt-11 flex flex-wrap justify-center gap-4">
           {STATS.map((s) => (
             <div
               key={s.label}
               className="rounded-[18px] border border-white/85 bg-white/65 px-[26px] py-4 text-center shadow-[0_8px_24px_rgba(23,59,112,0.08)] backdrop-blur-md"
             >
-              <b className="block font-display text-[28px] text-navy">
-                {s.value}
-              </b>
+              <StatValue target={s.target} suffix={s.suffix} />
               <span className="text-sm text-muted">{s.label}</span>
             </div>
           ))}
