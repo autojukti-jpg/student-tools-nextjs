@@ -109,6 +109,13 @@ const TOOLS: Tool[] = [
     href: "/courses",
     ready: true,
   },
+  {
+    icon: "🏛️",
+    title: "ভর্তি তথ্য",
+    desc: "বিশ্ববিদ্যালয় ভর্তির তথ্য আর GPA যোগ্যতা যাচাই — ২০২৫-২৬ সালের আসল নিয়ম অনুযায়ী।",
+    href: "/admission",
+    ready: true,
+  },
 ];
 
 const STATS = [
