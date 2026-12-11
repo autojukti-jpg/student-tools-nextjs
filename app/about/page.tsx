@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { asset } from "@/lib/asset";
 
 export const metadata: Metadata = {
   title: "আমাদের সম্পর্কে — Student Tools",
@@ -140,9 +142,11 @@ export default function AboutPage() {
               className="rounded-2xl border border-navy/10 bg-white/70 p-4 text-center"
             >
               {m.photo ? (
-                <img
-                  src={m.photo}
+                <Image
+                  src={asset(m.photo)}
                   alt={m.name}
+                  width={176}
+                  height={176}
                   className="mx-auto h-44 w-44 rounded-2xl object-cover"
                 />
               ) : (
