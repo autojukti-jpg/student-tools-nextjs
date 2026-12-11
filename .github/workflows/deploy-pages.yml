@@ -14,7 +14,9 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: false
+  # Cancel older queued runs when a newer push arrives, so a bulk upload
+  # (many small commits) ends with one final deploy instead of a long queue.
+  cancel-in-progress: true
 
 jobs:
   build:
