@@ -1,27 +1,5 @@
 import Link from "next/link";
-
-const SOCIALS = [
-  {
-    label: "Facebook",
-    href: "https://www.facebook.com/atuojukt",
-    mark: "f",
-  },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/company/auto-jukti/",
-    mark: "in",
-  },
-  {
-    label: "YouTube",
-    href: "https://www.youtube.com/channel/UCU-vUv9KHAl1mlR6BjDjLvQ",
-    mark: "▶",
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/autojukti/",
-    mark: "◎",
-  },
-];
+import SocialIcons from "@/components/SocialIcons";
 
 export default function Footer() {
   return (
@@ -44,30 +22,48 @@ export default function Footer() {
         >
           CGPA Calculator
         </Link>
-        <span className="block text-[15px] leading-[1.9] text-muted">
+        <Link
+          href="/cv-maker"
+          className="block text-[15px] leading-[1.9] text-muted hover:text-navy"
+        >
           CV Maker
-        </span>
-        <span className="block text-[15px] leading-[1.9] text-muted">
+        </Link>
+        <Link
+          href="/result"
+          className="block text-[15px] leading-[1.9] text-muted hover:text-navy"
+        >
           Result Checker
-        </span>
-        <span className="block text-[15px] leading-[1.9] text-muted">
+        </Link>
+        <Link
+          href="/job-exam"
+          className="block text-[15px] leading-[1.9] text-muted hover:text-navy"
+        >
           Job Exam Prep
-        </span>
+        </Link>
       </div>
       <div>
         <h4 className="mb-3 text-[16.5px] font-bold">তথ্য</h4>
-        <span className="block text-[15px] leading-[1.9] text-muted">
+        <Link
+          href="/jobs"
+          className="block text-[15px] leading-[1.9] text-muted hover:text-navy"
+        >
           চাকরি
-        </span>
-        <span className="block text-[15px] leading-[1.9] text-muted">
+        </Link>
+        <Link
+          href="/scholarships"
+          className="block text-[15px] leading-[1.9] text-muted hover:text-navy"
+        >
           স্কলারশিপ
-        </span>
+        </Link>
         <span className="block text-[15px] leading-[1.9] text-muted">
           ভর্তি তথ্য
         </span>
-        <span className="block text-[15px] leading-[1.9] text-muted">
+        <Link
+          href="/courses"
+          className="block text-[15px] leading-[1.9] text-muted hover:text-navy"
+        >
           ফ্রি কোর্স
-        </span>
+        </Link>
       </div>
       <div>
         <h4 className="mb-3 text-[16.5px] font-bold">যোগাযোগ</h4>
@@ -78,22 +74,24 @@ export default function Footer() {
           autojukti@gmail.com
         </a>
         <p className="text-[15px] leading-[1.9] text-muted">
-          About · Privacy · Terms
+          <Link href="/about" className="hover:text-navy">
+            About
+          </Link>
+          {" · "}
+          <Link href="/login" className="hover:text-navy">
+            লগইন
+          </Link>
+          {" · "}
+          <Link href="/privacy" className="hover:text-navy">
+            Privacy
+          </Link>
+          {" · "}
+          <Link href="/terms" className="hover:text-navy">
+            Terms
+          </Link>
         </p>
-        <div className="mt-3 flex gap-2.5">
-          {SOCIALS.map((s) => (
-            <a
-              key={s.label}
-              href={s.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={s.label}
-              aria-label={s.label}
-              className="flex h-[38px] w-[38px] items-center justify-center rounded-full bg-navy text-[16px] font-bold leading-none text-white hover:bg-accent"
-            >
-              {s.mark}
-            </a>
-          ))}
+        <div className="mt-3">
+          <SocialIcons size={38} />
         </div>
       </div>
     </footer>
