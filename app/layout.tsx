@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Hind_Siliguri, Inter } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import AiChat from "@/components/AiChat";
+import ScrollReveal from "@/components/ScrollReveal";
 import "./globals.css";
 
 const hindSiliguri = Hind_Siliguri({
@@ -65,7 +67,7 @@ export default function RootLayout({
             left: "30%",
           }}
         />
-        <div className="relative z-10 mx-auto max-w-[1120px] px-5">
+        <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-6">
           <Header />
           <main>{children}</main>
           <Footer />
@@ -74,6 +76,8 @@ export default function RootLayout({
           Student Tools — Next.js সংস্করণ (পরীক্ষামূলক)। লাইভ সাইট এখনো পুরোনো
           সংস্করণেই চলছে।
         </p>
+        <AiChat />
+        <ScrollReveal />
       </body>
     </html>
   );
