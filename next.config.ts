@@ -1,9 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  /* Static export for GitHub Pages (autojukti-jpg.github.io/student-tools-nextjs/).
+     NOTE: this disables server features (no API routes, no SSR). When the site
+     later needs API routes (result checkers, CV proxy), deploy on Vercel or
+     Hostinger Business instead and remove `output` + `basePath` here. */
+  output: "export",
+  basePath: "/student-tools-nextjs",
+  // cacheComponents + partialPrefetching are NOT compatible with static export,
+  // so they stay off while the site deploys to GitHub Pages.
   turbopack: {
     rules: {
       "*.css": {
