@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   output: "export",
   basePath: "/student-tools-nextjs",
   trailingSlash: true, // emit cgpa-calculator/index.html so GitHub Pages serves /cgpa-calculator/ too
+  // Static export has no image-optimizer server, so next/image must serve
+  // the files directly (otherwise /_next/image/?url=... 404s on Pages).
+  // With unoptimized on, Image still prefixes basePath correctly.
+  images: { unoptimized: true },
   // cacheComponents + partialPrefetching are NOT compatible with static export,
   // so they stay off while the site deploys to GitHub Pages.
   turbopack: {
