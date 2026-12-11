@@ -517,7 +517,7 @@ export default function Header() {
               About
             </Link>
             <Link
-              href="/login"
+              href={signedIn ? "/account" : "/login"}
               className="inline-block shrink-0 rounded-full bg-navy px-[26px] py-3 text-[15.5px] font-bold text-white"
             >
               {signedIn ? "আমার অ্যাকাউন্ট" : "লগইন"}
