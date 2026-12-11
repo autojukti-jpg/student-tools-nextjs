@@ -77,6 +77,10 @@ export default function Footer() {
           autojukti@gmail.com
         </a>
         <p className="text-[15px] leading-[1.9] text-muted">
+          <Link href="/contact" className="hover:text-navy">
+            যোগাযোগ
+          </Link>
+          {" · "}
           <Link href="/about" className="hover:text-navy">
             About
           </Link>
